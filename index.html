@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Avunor | The Modern Frontend for Bookeo</title>
+<title>Avunor | The Ultimate Frontend Upgrade for Bookeo</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -43,6 +43,12 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+  
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #fcd34d, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
   .glass-card {
     background: rgba(30, 41, 59, 0.7);
@@ -54,7 +60,7 @@
   .btn-primary {
     background: var(--text-main);
     color: var(--bg);
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
   }
   .btn-primary:hover {
     transform: translateY(-2px);
@@ -65,12 +71,21 @@
     background: transparent;
     border: 1px solid var(--border);
     color: var(--text-main);
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
   }
   .btn-secondary:hover {
     border-color: var(--accent);
     color: var(--accent);
     background: rgba(56, 189, 248, 0.05);
+  }
+
+  .float-anim {
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
   }
 </style>
 </head>
@@ -85,15 +100,16 @@
         <div class="w-8 h-8 rounded bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center font-bold text-white text-lg">A</div>
         <span class="font-bold text-2xl tracking-tight">Avunor</span>
       </div>
-      <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-300">
+      <nav class="hidden md:flex gap-6 lg:gap-8 text-sm font-medium text-slate-300">
         <a href="#features" class="hover:text-white transition">Features</a>
-        <a href="#integrations" class="hover:text-white transition">Integrations</a>
-        <a href="#faq" class="hover:text-white transition">FAQ</a>
-        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+        <a href="#membership" class="hover:text-white transition">Loyalty & Promos</a>
+        <a href="#how-to-install" class="hover:text-white transition text-sky-400 font-bold">How to Install</a>
+        <a href="#integrations" class="hover:text-white transition">SEA Payments</a>
+        <a href="#pricing" class="hover:text-white transition text-amber-400 font-bold">Pricing</a>
       </nav>
-      <div class="flex gap-4">
+      <div class="flex gap-4 items-center">
         <a href="#" class="hidden md:flex items-center text-sm font-bold text-slate-300 hover:text-white">Sign In</a>
-        <a href="#pricing" class="btn-primary px-5 py-2.5 rounded-lg text-sm font-bold">Start Free Trial</a>
+        <a href="#pricing" class="btn-primary px-5 py-2.5 rounded-lg text-sm font-bold">Start 14-Day Free Trial</a>
       </div>
     </div>
   </header>
@@ -106,44 +122,78 @@
     </div>
     
     <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
-      Turn your Bookeo into a <br class="hidden md:block"/>
-      <span class="gradient-text">Conversion Machine.</span>
+      Upgrade your Bookeo into a <br class="hidden md:block"/>
+      <span class="gradient-text">High-Converting Engine.</span>
     </h1>
     
-    <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto line-height-relaxed">
-      Stop losing mobile customers to clunky booking pages. Avunor adds a beautiful, high-converting frontend overlay to your existing Bookeo account in 5 minutes.
+    <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+      Stop losing mobile customers to outdated booking pages. Avunor adds a beautiful frontend, <strong class="text-white">custom promotions</strong>, and a <strong class="text-white">loyalty system</strong> to your existing Bookeo in just 5 minutes.
     </p>
     
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <!-- 這裡未來放 Lemon Squeezy 的結帳連結 -->
       <a href="#" class="btn-primary w-full sm:w-auto px-8 py-4 rounded-xl text-lg font-bold flex items-center justify-center gap-2">
         Get Started - $29/mo
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
       </a>
-      <!-- 連到你之前寫好的展示頁面 -->
       <a href="#" class="btn-secondary w-full sm:w-auto px-8 py-4 rounded-xl text-lg font-bold flex items-center justify-center gap-2">
         View Live Demo
       </a>
     </div>
-    <p class="mt-4 text-sm text-slate-500 font-mono">No credit card required. 14-day free trial.</p>
+    <p class="mt-4 text-sm text-slate-500 font-mono">No credit card required. Keep your original Bookeo backend.</p>
   </section>
 
-  <!-- Dashboard Preview Image mock -->
-  <section class="px-6 max-w-6xl mx-auto mb-32">
-    <div class="glass-card p-2 rounded-2xl shadow-2xl shadow-sky-900/20">
-      <div class="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 aspect-[16/9] flex items-center justify-center relative">
-         <!-- Simulated booking UI preview -->
-         <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent z-10"></div>
-         <div class="bg-white text-slate-900 w-[350px] md:w-[600px] h-[80%] rounded-t-xl shadow-2xl border border-slate-200 p-6 opacity-90 overflow-hidden">
-            <div class="font-bold text-xl mb-4 pb-4 border-b">Select Games</div>
-            <div class="flex flex-col gap-3">
-              <div class="flex justify-between items-center p-4 border rounded-lg border-sky-500 bg-sky-50">
-                <div class="font-bold">Escape Room Alpha</div>
-                <div class="text-sky-600 font-mono text-sm">✓ Selected</div>
+  <!-- Mockup UI -->
+  <section class="px-6 max-w-6xl mx-auto mb-32 float-anim">
+    <div class="glass-card p-2 rounded-2xl shadow-2xl shadow-sky-900/30 border border-slate-700/50">
+      <div class="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 aspect-[16/9] flex items-center justify-center relative bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+         <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent z-10"></div>
+         
+         <!-- Simulated booking UI -->
+         <div class="relative z-20 bg-white text-slate-900 w-[350px] md:w-[500px] h-[90%] rounded-t-xl shadow-2xl border border-slate-200 p-6 flex flex-col mt-10">
+            <!-- Simulated Member Login State -->
+            <div class="flex justify-between items-center mb-6 pb-4 border-b">
+               <div class="font-bold text-2xl">Select Session</div>
+               <div class="flex items-center gap-2 bg-amber-100 text-amber-700 px-3 py-1.5 rounded-full text-xs font-bold">
+                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                 Diamond Member
+               </div>
+            </div>
+            
+            <div class="flex flex-col gap-3 flex-grow">
+              <!-- Simulated Bookeo Sync -->
+              <div class="text-sm font-bold text-slate-500 mb-1">Available Today (Live Sync)</div>
+              <div class="flex justify-between items-center p-4 border-2 rounded-xl border-sky-500 bg-sky-50 transition cursor-pointer">
+                <div>
+                  <div class="font-bold text-lg">Escape Room: Survivor</div>
+                  <div class="text-slate-500 text-sm">14:00 - 15:30 • 4 slots left</div>
+                </div>
+                <div class="text-sky-600 font-bold text-lg">$25</div>
               </div>
-              <div class="flex justify-between items-center p-4 border rounded-lg opacity-60">
-                <div class="font-bold">VR Zombie Shooter</div>
-                <div class="text-slate-500 font-mono text-sm">+ Add</div>
+              <div class="flex justify-between items-center p-4 border rounded-xl opacity-60 bg-slate-50 transition cursor-pointer">
+                <div>
+                  <div class="font-bold text-lg">VR Zombie Shooter</div>
+                  <div class="text-slate-500 text-sm">16:00 - 17:00 • 2 slots left</div>
+                </div>
+                <div class="text-slate-600 font-bold text-lg">$30</div>
+              </div>
+
+              <!-- Simulated Promo & Cart -->
+              <div class="mt-auto pt-4 border-t">
+                <div class="flex gap-2 mb-3">
+                  <input type="text" value="VIP-SUMMER-20" class="border rounded-lg px-3 py-2 w-full text-sm font-mono text-slate-600 bg-slate-50" readonly>
+                  <button class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold opacity-50 cursor-not-allowed">Applied</button>
+                </div>
+                <div class="flex justify-between text-sm mb-1 text-slate-500">
+                  <span>Subtotal</span>
+                  <span>$25.00</span>
+                </div>
+                <div class="flex justify-between text-sm mb-3 text-emerald-600 font-bold">
+                  <span>VIP 20% Off</span>
+                  <span>-$5.00</span>
+                </div>
+                <button class="w-full bg-sky-500 text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-sky-500/30 hover:bg-sky-600 transition">
+                  Checkout $20.00
+                </button>
               </div>
             </div>
          </div>
@@ -155,43 +205,212 @@
   <section id="features" class="py-20 bg-slate-900/50 border-y border-slate-800 px-6">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">Built for Entertainment Venues</h2>
-        <p class="text-slate-400">Everything you need to sell more Escape Rooms, VR, and Tours.</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Break Free from Bookeo's Limits</h2>
+        <p class="text-slate-400 text-lg">Keep the rock-solid backend, let Avunor handle the frontend marketing and customer experience.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="grid md:grid-cols-2 gap-8">
         <!-- Feature 1 -->
-        <div class="glass-card p-8">
-          <div class="w-12 h-12 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-2xl mb-6">📱</div>
-          <h3 class="text-xl font-bold mb-3">Mobile-First Design</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">Over 70% of bookings happen on phones. Our elegant UI ensures your customers can book and pay flawlessly on any device.</p>
+        <div class="glass-card p-8 hover:border-sky-500/50 transition duration-300">
+          <div class="w-14 h-14 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-3xl mb-6">📅</div>
+          <h3 class="text-2xl font-bold mb-3">Real-time Bookeo Sync</h3>
+          <p class="text-slate-400 leading-relaxed">No double data entry needed. Avunor instantly pulls your live availability, capacities, and resources via API to ensure zero double-bookings.</p>
         </div>
+        
         <!-- Feature 2 -->
-        <div class="glass-card p-8">
-          <div class="w-12 h-12 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl mb-6">💰</div>
-          <h3 class="text-xl font-bold mb-3">Multi-Game Combos</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">Bookeo struggles with multi-game bookings. Avunor automatically calculates complex bundle discounts and prevents double-booking.</p>
+        <div class="glass-card p-8 hover:border-rose-500/50 transition duration-300">
+          <div class="w-14 h-14 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-3xl mb-6">🎁</div>
+          <h3 class="text-2xl font-bold mb-3">Custom Promos & Bundles</h3>
+          <p class="text-slate-400 leading-relaxed">Easily set up complex marketing campaigns that Bookeo struggles with. Create "Buy 1 Get 1", Flash Sales, and Multi-game bundle discounts effortlessly.</p>
         </div>
+
         <!-- Feature 3 -->
-        <div class="glass-card p-8">
-          <div class="w-12 h-12 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center text-2xl mb-6">⚡</div>
-          <h3 class="text-xl font-bold mb-3">Zero Coding Setup</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">Just paste your Bookeo API Key in our dashboard. We instantly generate a modern booking link for your Instagram bio and website.</p>
+        <div class="glass-card p-8 hover:border-amber-500/50 transition duration-300">
+          <div class="w-14 h-14 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-3xl mb-6">👑</div>
+          <h3 class="text-2xl font-bold mb-3">Loyalty & Reward Points</h3>
+          <p class="text-slate-400 leading-relaxed">Build your customer base. Offer a dedicated player portal where users can earn points, unlock tiers (e.g., Gold/Silver), and access member-only pricing.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card p-8 hover:border-indigo-500/50 transition duration-300">
+          <div class="w-14 h-14 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-3xl mb-6">📱</div>
+          <h3 class="text-2xl font-bold mb-3">Mobile-First Experience</h3>
+          <p class="text-slate-400 leading-relaxed">Over 70% of bookings happen on mobile. Our app-like UI drastically reduces friction, speeds up checkout, and lowers cart abandonment rates.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Integrations -->
-  <section id="integrations" class="py-24 px-6 max-w-4xl mx-auto text-center">
-    <h2 class="text-3xl font-bold mb-10">Connects with your local payment gateways.</h2>
-    <p class="text-slate-400 mb-12">No need to change how you get paid. We route the checkout directly to your preferred provider.</p>
+  <!-- Deep Dive: Membership -->
+  <section id="membership" class="py-24 px-6 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row items-center gap-16">
+      <div class="w-full md:w-1/2">
+        <div class="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-bold text-sm mb-6">
+          Game-changing Feature
+        </div>
+        <h2 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">More than bookings.<br>It's your <span class="gradient-text-gold">Loyalty Engine</span>.</h2>
+        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+          Bookeo is great for scheduling, but lacks modern customer retention tools. Avunor features a built-in user account system, allowing players to register, log in, and view their booking history.
+        </p>
+        <ul class="space-y-4 text-slate-300">
+          <li class="flex items-center gap-3">
+            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Custom Membership Tiers (e.g., VIPs get 15% off)
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Auto-fill details for 1-Click Checkout
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Exclusive promo codes targeted at specific members
+          </li>
+        </ul>
+      </div>
+      <div class="w-full md:w-1/2 relative">
+        <div class="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-sky-500/20 blur-3xl rounded-full"></div>
+        <div class="relative glass-card p-8 border-slate-700/50">
+          <div class="flex items-center gap-4 mb-6 pb-6 border-b border-slate-700">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 p-1">
+              <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-2xl">😎</div>
+            </div>
+            <div>
+              <div class="font-bold text-xl text-white">Alex Chen</div>
+              <div class="text-amber-400 text-sm font-bold">💎 Diamond Member (Points: 2,450)</div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+              <div class="text-sm text-slate-400 mb-1">Your Exclusive Perks</div>
+              <div class="font-bold text-emerald-400">20% OFF all Escape Rooms</div>
+            </div>
+            <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+              <div class="text-sm text-slate-400 mb-1">Next Tier Progress</div>
+              <div class="w-full bg-slate-700 rounded-full h-2.5 mt-2">
+                <div class="bg-amber-400 h-2.5 rounded-full" style="width: 70%"></div>
+              </div>
+              <div class="text-xs text-slate-500 mt-2 text-right">550 pts to Black Card status</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Install -->
+  <section id="how-to-install" class="py-24 px-6 max-w-6xl mx-auto border-t border-slate-800">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">No Downloads! Ready in 3 Minutes</h2>
+      <p class="text-slate-400 text-lg">Avunor is 100% cloud-based. No software to install, no need to migrate away from Bookeo. Three simple steps to more sales.</p>
+    </div>
     
-    <div class="flex flex-wrap justify-center gap-6">
-      <div class="px-6 py-4 glass-card font-bold text-lg text-slate-300">💳 Stripe</div>
-      <div class="px-6 py-4 glass-card font-bold text-lg text-slate-300">🪙 Xendit (Indonesia)</div>
-      <div class="px-6 py-4 glass-card font-bold text-lg text-slate-300">🐘 SiamPay (Thailand)</div>
-      <div class="px-6 py-4 glass-card font-bold text-lg text-slate-300">🦅 PesoPay (Philippines)</div>
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <!-- Desktop connecting line -->
+      <div class="hidden md:block absolute top-12 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-sky-500/50 via-indigo-500/50 to-rose-500/50 z-0"></div>
+      
+      <!-- Step 1 -->
+      <div class="relative z-10 glass-card p-8 text-center flex flex-col items-center">
+        <div class="w-16 h-16 rounded-full bg-slate-900 border-4 border-sky-500 text-sky-400 font-bold text-2xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(56,189,248,0.5)]">1</div>
+        <h3 class="text-xl font-bold mb-3">Create Avunor Account</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Sign up for your dashboard, upload your logo, and pick your brand colors for a personalized look.</p>
+      </div>
+      
+      <!-- Step 2 -->
+      <div class="relative z-10 glass-card p-8 text-center flex flex-col items-center">
+        <div class="w-16 h-16 rounded-full bg-slate-900 border-4 border-indigo-500 text-indigo-400 font-bold text-2xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(99,102,241,0.5)]">2</div>
+        <h3 class="text-xl font-bold mb-3">Paste Bookeo API Key</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Generate an API key in Bookeo and paste it into Avunor. We'll automatically import your games and schedules in seconds.</p>
+      </div>
+      
+      <!-- Step 3 -->
+      <div class="relative z-10 glass-card p-8 text-center flex flex-col items-center">
+        <div class="w-16 h-16 rounded-full bg-slate-900 border-4 border-rose-500 text-rose-400 font-bold text-2xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(244,63,94,0.5)]">3</div>
+        <h3 class="text-xl font-bold mb-3">Publish Your Link</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">We will generate a smart, high-converting booking link. Add it to your Instagram/TikTok bio or embed it on your website.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEA Integrations -->
+  <section id="integrations" class="py-24 px-6 max-w-5xl mx-auto text-center border-t border-slate-800">
+    <div class="inline-block px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-bold text-sm mb-6">Built for Southeast Asia</div>
+    <h2 class="text-3xl font-bold mb-6">Seamlessly Accept Local Payments</h2>
+    <p class="text-slate-400 mb-12 text-lg">We support major payment gateways across Indonesia, Vietnam, Thailand, Philippines, Malaysia, and Singapore. Auto-convert currencies and accept local e-wallets to prevent drop-offs.</p>
+    
+    <div class="flex flex-wrap justify-center gap-4 md:gap-6">
+      <div class="px-6 py-4 glass-card font-bold text-slate-300 flex items-center gap-3 hover:scale-105 transition"><span class="text-2xl">🇲🇾</span> FPX / GrabPay / Touch 'n Go</div>
+      <div class="px-6 py-4 glass-card font-bold text-slate-300 flex items-center gap-3 hover:scale-105 transition"><span class="text-2xl">🇸🇬</span> PayNow / Stripe</div>
+      <div class="px-6 py-4 glass-card font-bold text-slate-300 flex items-center gap-3 hover:scale-105 transition"><span class="text-2xl">🇮🇩</span> Xendit / GoPay / OVO</div>
+      <div class="px-6 py-4 glass-card font-bold text-slate-300 flex items-center gap-3 hover:scale-105 transition"><span class="text-2xl">🇹🇭</span> PromptPay / Omise</div>
+      <div class="px-6 py-4 glass-card font-bold text-slate-300 flex items-center gap-3 hover:scale-105 transition"><span class="text-2xl">🇵🇭</span> GCash / Maya</div>
+      <div class="px-6 py-4 glass-card font-bold text-slate-300 flex items-center gap-3 hover:scale-105 transition"><span class="text-2xl">🇻🇳</span> MoMo / ZaloPay</div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-24 px-6 max-w-5xl mx-auto border-t border-slate-800">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Simple, Transparent Pricing</h2>
+      <p class="text-slate-400 text-lg">No lock-in contracts. Cancel anytime. Get full access to all conversion tools and grow your revenue today.</p>
+    </div>
+
+    <div class="max-w-md mx-auto relative group">
+      <!-- Glow effect -->
+      <div class="absolute inset-0 bg-gradient-to-r from-sky-500 to-indigo-500 rounded-3xl blur-xl opacity-25 group-hover:opacity-50 transition duration-500"></div>
+      
+      <div class="relative glass-card p-8 border-sky-500/30 rounded-3xl">
+        <div class="text-center mb-8 pb-8 border-b border-slate-700">
+          <h3 class="text-2xl font-bold text-white mb-2">Avunor Pro</h3>
+          <p class="text-slate-400">Unlock all conversion & marketing tools</p>
+          <div class="mt-6 flex items-baseline justify-center gap-2">
+            <span class="text-5xl font-extrabold tracking-tight text-white">$29</span>
+            <span class="text-slate-400 font-medium">USD / mo</span>
+          </div>
+          <p class="text-sm text-sky-400 mt-3 font-mono bg-sky-500/10 inline-block px-3 py-1 rounded-full">🎁 First 14 days are completely free</p>
+        </div>
+        
+        <ul class="space-y-4 mb-8 text-slate-300">
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-sky-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <div>
+              <strong class="text-white block">Real-time Schedule Sync</strong>
+              <span class="text-sm text-slate-400">2-way sync with Bookeo to prevent overbooking</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-sky-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <div>
+              <strong class="text-white block">6 SEA Local Payment Integrations</strong>
+              <span class="text-sm text-slate-400">Support for GrabPay, GCash, MoMo, PromptPay & more</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-sky-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <div>
+              <strong class="text-white block">Loyalty System & Rewards</strong>
+              <span class="text-sm text-slate-400">Custom tiers, point system, and 1-click checkout portal</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-sky-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <div>
+              <strong class="text-white block">Advanced Custom Promos</strong>
+              <span class="text-sm text-slate-400">Unlimited discount codes & multi-game bundles</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <div>
+              <strong class="text-white block">0% Transaction Fees from us</strong>
+              <span class="text-sm text-slate-400">We don't take a cut. You only pay your payment provider's standard rates.</span>
+            </div>
+          </li>
+        </ul>
+        
+        <a href="#" class="btn-primary w-full block text-center py-4 rounded-xl text-lg font-bold">
+          Start Upgrading Your Bookeo
+        </a>
+      </div>
     </div>
   </section>
 
@@ -203,37 +422,42 @@
     </div>
     
     <div class="space-y-4">
-      <div class="glass-card p-6 md:p-8">
+      <div class="glass-card p-6 md:p-8 hover:bg-slate-800/50 transition">
         <h4 class="text-lg md:text-xl font-bold mb-3 text-white">Do I need to replace my existing Bookeo account?</h4>
-        <p class="text-slate-400 leading-relaxed">Not at all! Avunor acts as a smart presentation layer on top of your existing Bookeo setup. All your backend settings, schedules, resource management, and staff rosters stay exactly the same in Bookeo. We just make the customer-facing side look stunning.</p>
+        <p class="text-slate-400 leading-relaxed">Not at all! Avunor acts as a smart "frontend layer" on top of your existing Bookeo setup. All your backend settings, schedules, resource management, and staff rosters stay exactly the same in Bookeo. We just make the customer-facing side look stunning and convert better.</p>
       </div>
       
-      <div class="glass-card p-6 md:p-8">
-        <h4 class="text-lg md:text-xl font-bold mb-3 text-white">How long does the setup take?</h4>
-        <p class="text-slate-400 leading-relaxed">It takes less than 5 minutes. Once you subscribe, you just need to paste your Bookeo API keys into our dashboard. We will instantly generate a beautiful, mobile-friendly booking widget and a standalone link for you to use on Instagram or your website.</p>
+      <div class="glass-card p-6 md:p-8 hover:bg-slate-800/50 transition">
+        <h4 class="text-lg md:text-xl font-bold mb-3 text-white">Will there be double-bookings due to sync delays?</h4>
+        <p class="text-slate-400 leading-relaxed">No. We make real-time API calls directly to Bookeo. The moment a customer selects a slot on Avunor, the system instantly locks the slot in Bookeo, ensuring absolute inventory accuracy.</p>
       </div>
       
-      <div class="glass-card p-6 md:p-8">
-        <h4 class="text-lg md:text-xl font-bold mb-3 text-white">Will my customers be redirected to another site?</h4>
-        <p class="text-slate-400 leading-relaxed">You have two choices. You can easily embed our booking widget directly into your own website (via iframe) so customers never leave your site. Alternatively, you can use our hosted link directly in your Instagram or TikTok bio.</p>
+      <div class="glass-card p-6 md:p-8 hover:bg-slate-800/50 transition">
+        <h4 class="text-lg md:text-xl font-bold mb-3 text-white">How do the loyalty and promo systems work?</h4>
+        <p class="text-slate-400 leading-relaxed">Bookeo handles the schedule, while Avunor handles the pricing logic. You set up discount codes, BOGO deals, or "10% off for Gold Members" directly in Avunor's dashboard. We calculate the final discounted price and send the completed booking data back to Bookeo.</p>
       </div>
 
-      <div class="glass-card p-6 md:p-8">
-        <h4 class="text-lg md:text-xl font-bold mb-3 text-white">How do I receive payments?</h4>
-        <p class="text-slate-400 leading-relaxed">Payments are processed exactly as you want them. Avunor connects securely to your preferred payment gateway (like Stripe, Xendit, or PesoPay). The money goes directly into your merchant account, not ours.</p>
+      <div class="glass-card p-6 md:p-8 hover:bg-slate-800/50 transition">
+        <h4 class="text-lg md:text-xl font-bold mb-3 text-white">How long does the setup take?</h4>
+        <p class="text-slate-400 leading-relaxed">It takes less than 5 minutes. Once you sign up, simply paste your Bookeo API keys into our dashboard. We automatically import your games/services and generate a beautiful booking link you can immediately use on Instagram or your website.</p>
       </div>
     </div>
   </section>
 
-  <!-- Contact CTA Section -->
+  <!-- Contact CTA -->
   <section id="contact" class="py-24 px-6 border-t border-slate-800 bg-gradient-to-b from-transparent to-slate-900/80 text-center">
     <div class="max-w-2xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6">Still have questions?</h2>
-      <p class="text-slate-400 mb-10 text-lg">Our team is here to help you upgrade your booking experience. Drop us a message, and we'll get back to you within 24 hours.</p>
-      <a href="mailto:hello@avunor.com" class="inline-flex items-center justify-center gap-3 btn-secondary px-8 py-4 rounded-xl text-lg font-bold">
-        <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-        hello@avunor.com
-      </a>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to boost your conversion rates?</h2>
+      <p class="text-slate-400 mb-10 text-lg">Our team is here to help you upgrade your Bookeo frontend, seamlessly integrating loyalty and promotions. Reach out to us or start your free trial today.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#pricing" class="btn-primary px-8 py-4 rounded-xl text-lg font-bold">
+          Start 14-Day Free Trial
+        </a>
+        <a href="mailto:hello@avunor.com" class="inline-flex items-center justify-center gap-3 btn-secondary px-8 py-4 rounded-xl text-lg font-bold">
+          <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          Contact Tech Team
+        </a>
+      </div>
     </div>
   </section>
 
@@ -244,11 +468,11 @@
         <div class="w-6 h-6 rounded bg-slate-700 flex items-center justify-center font-bold text-white text-xs">A</div>
         <span class="font-bold text-slate-300">Avunor</span>
       </div>
-      <p>© 2024 Avunor. Not officially affiliated with Bookeo.</p>
+      <p>© 2024 Avunor. Independently developed upgrade. Not officially affiliated with Bookeo.</p>
       <div class="flex gap-4 mt-4 md:mt-0">
         <a href="#" class="hover:text-white transition">Terms</a>
-        <a href="#" class="hover:text-white transition">Privacy</a>
-        <a href="mailto:hello@avunor.com" class="hover:text-white transition">Contact</a>
+        <a href="#" class="hover:text-white transition">Privacy Policy</a>
+        <a href="mailto:hello@avunor.com" class="hover:text-white transition">Contact Us</a>
       </div>
     </div>
   </footer>
