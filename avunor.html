@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avunor - Member Booking Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* 🌟 Light Theme Variables 🌟 */
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --accent: #0ea5e9; 
+    --accent-hover: #0284c7;
+    --accent-light: #e0f2fe;
+    --accent2: #e11d48; 
+    --gold: #d97706; 
+    --green: #16a34a;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+  
+  header { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 4px; color: var(--accent); }
+  .logo span { color: var(--text); }
+  .header-badge { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+
+  main { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 40px 24px; padding-bottom: 120px; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Loading */
+  #loading-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; gap: 20px; }
+  .spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  .spinner-sm { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0; }
+  .loading-text { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--muted); letter-spacing: 3px; font-weight: bold; }
+
+  /* Login Screen */
+  #login-screen { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; gap: 0; animation: fadeIn 0.6s ease; }
+  .hero-label { font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; font-weight: 700; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 10vw, 100px); line-height: 0.9; text-align: center; letter-spacing: 2px; margin-bottom: 24px; }
+  .hero-title .line-1 { display: block; color: var(--text); }
+  .hero-title .line-2 { display: block; color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); text-align: center; max-width: 380px; line-height: 1.6; margin-bottom: 50px; }
+  
+  .google-btn { display: flex; align-items: center; gap: 14px; background: #0f172a; color: #fff; border: none; padding: 16px 32px; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .google-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+  .google-icon { width: 22px; height: 22px; flex-shrink: 0; }
+
+  /* Member dashboard */
+  #member-screen { display: none; animation: fadeIn 0.5s ease; }
+  .welcome-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; gap: 16px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); padding: 24px; border-radius: 12px; }
+  .welcome-left { display: flex; align-items: center; gap: 16px; }
+  .avatar { width: 56px; height: 56px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--accent); overflow: hidden; }
+  .welcome-name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--text); }
+  .logout-btn { background: transparent; border: 1px solid var(--border); padding: 8px 18px; border-radius: 6px; font-size: 13px; font-family: 'Space Mono', monospace; cursor: pointer; font-weight: bold; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 8px; margin-bottom: 28px; background: var(--bg); padding: 4px; flex-wrap: wrap; }
+  .tab { flex: 1; min-width: 100px; padding: 12px 14px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: 'Space Mono', monospace; font-size: 13px; cursor: pointer; border-radius: 8px; font-weight: 700; text-transform: uppercase;}
+  .tab.active { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+  .tab-content { display: none; animation: fadeIn 0.3s ease; }
+  .tab-content.active { display: block; }
+
+  /* Cards & Games */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+  .card-label { font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 18px; font-weight: 700; }
+  
+  .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .game-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 18px; cursor: pointer; transition: all 0.2s; position: relative; }
+  .game-card.selected { border-color: var(--accent); background: var(--accent-light); box-shadow: 0 0 0 1px var(--accent); }
+  .game-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1px; margin-bottom: 6px; color: var(--text); }
+
+  /* Modals */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); z-index: 200; align-items: center; justify-content: center; backdrop-filter: blur(6px); padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; }
+  
+  .confirm-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 16px; border-radius: 6px; font-family: 'Bebas Neue', sans-serif; font-size: 22px; cursor: pointer; margin-top: 10px;}
+  .cancel-btn { width: 100%; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 14px; border-radius: 6px; font-family: 'Space Mono', monospace; font-size: 14px; cursor: pointer; margin-top: 12px; font-weight: bold; }
+  
+  /* Toast */
+  .toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(80px); background: #0f172a; color: #f8fafc; padding: 14px 28px; border-radius: 100px; font-family: 'Space Mono', monospace; font-size: 14px; z-index: 300; transition: transform 0.3s; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" id="ui-brand-logo">YOUR<span>BRAND</span></div>
+  <div class="header-badge">Member Club</div>
+</header>
+
+<main id="main-wrapper">
+  <!-- Loading -->
+  <div id="loading-screen">
+    <div class="spinner"></div>
+    <div class="loading-text">LOADING...</div>
+  </div>
+
+  <!-- Login -->
+  <div id="login-screen">
+    <div class="hero-label">🎮 Exclusive Access</div>
+    <h1 class="hero-title"><span class="line-1">JOIN THE</span><span class="line-2">INNER CIRCLE</span></h1>
+    <p class="hero-sub">Sign in to unlock member-exclusive discounts, earn rewards with every visit, and fast checkout!</p>
+    <button class="google-btn" id="login-btn" onclick="signInWithGoogle()">
+      <svg class="google-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+  </div>
+
+  <!-- Member Dashboard -->
+  <div id="member-screen">
+    <div class="welcome-bar">
+      <div class="welcome-left">
+        <div class="avatar" id="avatar-el">?</div>
+        <div>
+          <div class="welcome-name" id="name-el">—</div>
+          <div style="font-size: 13px; color: var(--muted); font-family: 'Space Mono', monospace;" id="email-el">—</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="signOut()">LOGOUT</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('book')">📅 Book a Game</button>
+    </div>
+
+    <!-- Tab: Book -->
+    <div id="tab-book" class="tab-content active">
+      <div id="booking-app">
+          <div class="card">
+            <div class="card-label">🎯 Select Game(s)</div>
+            <div id="game-grid" class="game-grid">
+              <div class="loading-text">Loading games from Bookeo...</div>
+            </div>
+          </div>
+          
+          <button id="review-book-btn" onclick="openCheckoutModal()" style="display:none;width:100%;background:var(--accent);color:#fff;border:none;padding:16px;border-radius:6px;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;cursor:pointer;margin-top:10px;">REVIEW & BOOK →</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Unified Checkout Modal -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal-box">
+    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--text);">Confirm Booking</div>
+    <div style="font-size: 14px; color: var(--muted); margin-bottom: 24px;">Review your games and pricing</div>
+
+    <div style="margin-bottom: 18px;">
+      <label style="display:block; font-family:'Space Mono', monospace; font-size:13px; color:var(--muted); font-weight:bold; margin-bottom:8px;">Phone</label>
+      <input id="um-phone" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:6px; font-family:'DM Sans', sans-serif;" placeholder="Your Contact Number">
+    </div>
+
+    <div style="font-weight:bold; font-size:18px; margin-top:20px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+      Total: <span id="um-grand-total" style="color:var(--accent);">0</span>
+    </div>
+
+    <button class="confirm-btn" onclick="checkoutNow()">CHECKOUT & PAY</button>
+    <button class="cancel-btn" onclick="document.getElementById('checkout-modal').classList.remove('open')">Cancel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================== -->
+<!-- 🛠 AVUNOR CONFIGURATION SECTION (請買家在此處修改設定) 🛠 -->
+<!-- ============================================================== -->
+<script type="module">
+  // 1. 基本設定 (Basic Settings)
+  const CONFIG = {
+      BRAND_NAME: "YOUR BRAND", // 你的品牌名稱
+      API_URL: "https://your-domain.com/avunor-api.php", // 你剛剛上傳的 PHP API 網址
+  };
+
+  // 2. Firebase 設定 (用於會員登入，從 Firebase Console 取得)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut as fbSignOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  
+  const firebaseConfig = {
+    apiKey: "YOUR_FIREBASE_API_KEY",
+    authDomain: "your-project.firebaseapp.com",
+    projectId: "your-project",
+    storageBucket: "your-project.firebasestorage.app",
+    messagingSenderId: "123456789",
+    appId: "1:123456789:web:abcdefg"
+  };
+
+  // 初始化 Firebase
+  let app, auth;
+  try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+  } catch(e) {
+      console.error("Firebase config is missing or incorrect.");
+  }
+
+  const provider = new GoogleAuthProvider();
+  let selections = []; 
+  let currentTotal = 0;
+
+  document.getElementById('ui-brand-logo').innerHTML = CONFIG.BRAND_NAME;
+
+  // ── API 溝通邏輯 ──
+  async function apiRequest(action, params = {}, method = 'GET', body = null) {
+      try {
+          let url = `${CONFIG.API_URL}?action=${action}`;
+          let options = { method };
+          
+          if (method === 'GET') {
+              const qs = new URLSearchParams(params).toString();
+              url = `${CONFIG.API_URL}?action=${action}&${qs}`;
+          } else {
+              options.headers = { 'Content-Type': 'application/json' };
+              if (body) options.body = JSON.stringify(body);
+          }
+
+          const res = await fetch(url, options);
+          const data = await res.json();
+          return data;
+      } catch (e) {
+          showToast('API Connection Error. Did you set API_URL?');
+          return { success: false, error: e.message };
+      }
+  }
+
+  // ── 登入邏輯 ──
+  window.signInWithGoogle = async () => {
+    if(!auth) { showToast('Please setup Firebase config first!'); return; }
+    try { await signInWithPopup(auth, provider); } catch (e) { showToast('Sign in failed'); }
+  };
+
+  window.signOut = async () => { await fbSignOut(auth); };
+
+  if(auth) {
+      onAuthStateChanged(auth, async (user) => {
+        document.getElementById('loading-screen').style.display = 'none';
+        if (!user) {
+          document.getElementById('member-screen').style.display = 'none';
+          document.getElementById('login-screen').style.display = 'flex';
+          return;
+        }
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('member-screen').style.display = 'block';
+
+        const name = user.displayName || user.email;
+        document.getElementById('name-el').textContent = name;
+        document.getElementById('email-el').textContent = user.email;
+
+        loadProducts();
+      });
+  } else {
+      document.getElementById('loading-screen').innerHTML = "Please edit the HTML file to add your Firebase Config.";
+  }
+
+  // ── Bookeo 遊戲讀取 ──
+  async function loadProducts() {
+    const data = await apiRequest('products');
+    if (!data || !data.success) {
+        document.getElementById('game-grid').innerHTML = '<div style="color:var(--accent2); font-weight:bold;">Cannot connect to Bookeo API. Please check your PHP file.</div>';
+        return;
+    }
+    window.products = data.products || [];
+    renderGameGrid();
+  }
+
+  function renderGameGrid() {
+    const grid = document.getElementById('game-grid');
+    if (!grid || !window.products.length) return;
+    
+    grid.innerHTML = window.products.map(p => {
+      const sel = selections.find(s => s.product.id === p.id);
+      return `<div class="game-card${sel ? ' selected' : ''}" onclick="toggleGame('${p.id}')">
+        <div class="game-name">${p.name}</div>
+        <div style="font-size:13px; color:var(--muted); font-family:'Space Mono', monospace;">${p.minPeople}–${p.maxPeople} pax</div>
+        <div style="font-size:15px; font-weight:bold; color:var(--gold); margin-top:10px;">Price: ${p.price}</div>
+      </div>`;
+    }).join('');
+  }
+
+  window.toggleGame = (id) => {
+    const p = window.products.find(x => x.id === id);
+    const idx = selections.findIndex(s => s.product.id === id);
+    
+    if (idx >= 0) selections.splice(idx, 1);
+    else selections.push({ product: p, pax: 2 });
+    
+    renderGameGrid();
+    document.getElementById('review-book-btn').style.display = selections.length > 0 ? 'block' : 'none';
+  };
+
+  // ── 結帳邏輯 ──
+  window.openCheckoutModal = function() {
+    let total = 0;
+    selections.forEach(sel => { total += parseInt(sel.product.price) * sel.pax; });
+    currentTotal = total;
+    document.getElementById('um-grand-total').textContent = currentTotal;
+    document.getElementById('checkout-modal').classList.add('open');
+  };
+
+  window.checkoutNow = async function() {
+    const phone = document.getElementById('um-phone').value;
+    if (!phone) { showToast('Please enter your phone'); return; }
+
+    const orderRef = 'BOOKING-' + Date.now();
+    showToast('Redirecting to payment gateway...');
+    
+    // Call PHP to get Payment Gateway URL
+    const data = await apiRequest('get_payment_url', null, 'POST', { 
+        amount: currentTotal, 
+        orderRef: orderRef, 
+        returnUrl: window.location.origin + window.location.pathname 
+    });
+
+    if (data.success && data.paymentUrl) {
+        const form = document.createElement('form');
+        form.method = 'POST'; form.action = data.paymentUrl; form.style.display = 'none';
+        Object.entries(data.paymentParams).forEach(([k,v]) => {
+            const inp = document.createElement('input'); inp.type='hidden'; inp.name=k; inp.value=v; form.appendChild(inp);
+        });
+        document.body.appendChild(form);
+        form.submit();
+    } else {
+        showToast('Payment Setup Error.');
+    }
+  };
+
+  window.switchTab = function() {}; // Reserved for expansion
+
+  let toastTimer;
+  window.showToast = function(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  };
+</script>
+</body>
+</html>
